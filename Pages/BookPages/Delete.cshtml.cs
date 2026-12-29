@@ -2,13 +2,14 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 using FodorPaglesan_Edmond_Lab2.Models;
+using Microsoft.AspNetCore.Authorization;
 
 namespace FodorPaglesan_Edmond_Lab2.Pages.BookPages;
 
+[Authorize(Roles = "Admin")]
 public class DeleteModel : PageModel
 {
     private readonly FodorPaglesan_Edmond_Lab2Context _context;
-
     public DeleteModel(FodorPaglesan_Edmond_Lab2Context context)
     {
         _context = context;

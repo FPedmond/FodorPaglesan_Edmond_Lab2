@@ -2,9 +2,11 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using FodorPaglesan_Edmond_Lab2.Models;
+using Microsoft.AspNetCore.Authorization;
 
 namespace FodorPaglesan_Edmond_Lab2.Pages.BookPages
 {
+    [Authorize(Roles = "Admin")]
     public class EditModel : BookCategoriesPageModel
     {
         private readonly FodorPaglesan_Edmond_Lab2Context _context;
